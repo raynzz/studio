@@ -116,7 +116,7 @@ export default function RegisterPage() {
               <FormField
                 control={form.control}
                 name="password"
-                render={({ field }) y=> (
+                render={({ field }) => (
                   <FormItem>
                     <FormLabel>Contraseña</FormLabel>
                     <FormControl>
