@@ -41,16 +41,18 @@ export default function AdminListPage({ params }: AdminListPageProps) {
       </div>
 
        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
-         <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Recaudado</CardTitle>
-                <span className="text-muted-foreground">$</span>
-            </CardHeader>
-            <CardContent>
-                <div className="text-2xl font-bold">AR$ {totalRaised.toLocaleString('es-AR')}</div>
-                <p className="text-xs text-muted-foreground">Suma de todos los regalos</p>
-            </CardContent>
-         </Card>
+         <Link href={`/dashboard/lista/${slug}/analiticas`} className="block hover:shadow-lg transition-shadow rounded-lg">
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Total Recaudado</CardTitle>
+                    <span className="text-muted-foreground">$</span>
+                </CardHeader>
+                <CardContent>
+                    <div className="text-2xl font-bold">AR$ {totalRaised.toLocaleString('es-AR')}</div>
+                    <p className="text-xs text-muted-foreground">Ver detalle de analíticas</p>
+                </CardContent>
+            </Card>
+         </Link>
         <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Regalos Recibidos</CardTitle>
