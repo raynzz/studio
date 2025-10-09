@@ -14,7 +14,8 @@ type AdminListPageProps = {
 };
 
 export default function AdminListPage({ params }: AdminListPageProps) {
-  const couple = getCoupleBySlug(params.slug);
+  const slug = params.slug;
+  const couple = getCoupleBySlug(slug);
 
   if (!couple) {
     notFound();
@@ -80,7 +81,7 @@ export default function AdminListPage({ params }: AdminListPageProps) {
           <CardContent>
             <p className="text-muted-foreground mb-4">Editá, agregá o eliminá regalos de tu lista.</p>
             <Button asChild>
-              <Link href={`/dashboard/lista/${params.slug}/agregar-regalo`}>
+              <Link href={`/dashboard/lista/${slug}/agregar-regalo`}>
                 <PlusCircle className="mr-2"/>Agregar Regalo
               </Link>
             </Button>
@@ -93,7 +94,7 @@ export default function AdminListPage({ params }: AdminListPageProps) {
           <CardContent>
             <p className="text-muted-foreground mb-4">Informá a tus invitados sobre la ceremonia y la fiesta.</p>
             <Button variant="secondary" asChild>
-                <Link href={`/dashboard/lista/${params.slug}/gestionar-eventos`}>Editar Eventos</Link>
+                <Link href={`/dashboard/lista/${slug}/gestionar-eventos`}>Editar Eventos</Link>
             </Button>
           </CardContent>
         </Card>
@@ -104,7 +105,7 @@ export default function AdminListPage({ params }: AdminListPageProps) {
           <CardContent>
             <p className="text-muted-foreground mb-4">Compartí tus momentos favoritos con tus invitados.</p>
             <Button variant="secondary" asChild>
-              <Link href={`/dashboard/lista/${params.slug}/galeria`}>Ir a Galería</Link>
+              <Link href={`/dashboard/lista/${slug}/galeria`}>Ir a Galería</Link>
             </Button>
           </CardContent>
         </Card>
@@ -115,7 +116,7 @@ export default function AdminListPage({ params }: AdminListPageProps) {
           <CardContent>
             <p className="text-muted-foreground mb-4">Personalizá la URL, los nombres y más.</p>
             <Button variant="secondary" asChild>
-                <Link href={`/dashboard/lista/${params.slug}/ajustes`}>Configurar</Link>
+                <Link href={`/dashboard/lista/${slug}/ajustes`}>Configurar</Link>
             </Button>
           </CardContent>
         </Card>
@@ -126,7 +127,7 @@ export default function AdminListPage({ params }: AdminListPageProps) {
           <CardContent>
             <p className="text-muted-foreground mb-4">Revisá las métricas y el rendimiento de tu lista.</p>
             <Button variant="secondary" asChild>
-                <Link href={`/dashboard/lista/${params.slug}/analiticas`}>Ver Analíticas</Link>
+                <Link href={`/dashboard/lista/${slug}/analiticas`}>Ver Analíticas</Link>
             </Button>
           </CardContent>
         </Card>

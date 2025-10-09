@@ -30,7 +30,8 @@ const formSchema = z.object({
 export default function SettingsPage({ params }: { params: { slug: string } }) {
   const { toast } = useToast();
   const router = useRouter();
-  const couple = getCoupleBySlug(params.slug);
+  const slug = params.slug;
+  const couple = getCoupleBySlug(slug);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -49,7 +50,7 @@ export default function SettingsPage({ params }: { params: { slug: string } }) {
       title: '¡Ajustes guardados!',
       description: 'La información de tu lista ha sido actualizada.',
     });
-    router.push(`/dashboard/lista/${params.slug}`);
+    router.push(`/dashboard/lista/${slug}`);
   }
 
   return (

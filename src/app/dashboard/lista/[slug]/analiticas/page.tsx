@@ -49,7 +49,8 @@ const chartConfig = {
 };
 
 export default function AnalyticsPage({ params }: AnalyticsPageProps) {
-  const couple = getCoupleBySlug(params.slug);
+  const slug = params.slug;
+  const couple = getCoupleBySlug(slug);
 
   if (!couple) {
     notFound();

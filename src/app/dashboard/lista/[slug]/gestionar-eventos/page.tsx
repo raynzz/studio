@@ -33,7 +33,8 @@ const formSchema = z.object({
 export default function ManageEventsPage({ params }: { params: { slug: string } }) {
   const { toast } = useToast();
   const router = useRouter();
-  const couple = getCoupleBySlug(params.slug);
+  const slug = params.slug;
+  const couple = getCoupleBySlug(slug);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,7 +55,7 @@ export default function ManageEventsPage({ params }: { params: { slug: string } 
       title: '¡Eventos actualizados!',
       description: 'La información de tus eventos ha sido guardada.',
     });
-    router.push(`/dashboard/lista/${params.slug}`);
+    router.push(`/dashboard/lista/${slug}`);
   }
 
   return (

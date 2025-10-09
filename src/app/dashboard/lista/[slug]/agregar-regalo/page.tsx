@@ -36,6 +36,7 @@ const formSchema = z.object({
 export default function AddGiftPage({ params }: { params: { slug: string } }) {
   const { toast } = useToast();
   const router = useRouter();
+  const slug = params.slug;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -55,7 +56,7 @@ export default function AddGiftPage({ params }: { params: { slug: string } }) {
       title: '¡Regalo agregado!',
       description: `El regalo "${values.title}" ha sido agregado a tu lista.`,
     });
-    router.push(`/dashboard/lista/${params.slug}`);
+    router.push(`/dashboard/lista/${slug}`);
   }
 
   return (

@@ -33,7 +33,8 @@ const formSchema = z.object({
 export default function ManageGalleryPage({ params }: { params: { slug: string } }) {
   const { toast } = useToast();
   const router = useRouter();
-  const couple = getCoupleBySlug(params.slug);
+  const slug = params.slug;
+  const couple = getCoupleBySlug(slug);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,7 +55,7 @@ export default function ManageGalleryPage({ params }: { params: { slug: string }
       title: '¡Galería actualizada!',
       description: 'Tus fotos han sido guardadas con éxito.',
     });
-    router.push(`/dashboard/lista/${params.slug}`);
+    router.push(`/dashboard/lista/${slug}`);
   }
 
   const coverUrlValue = form.watch('coverUrl');

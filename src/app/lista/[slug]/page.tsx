@@ -16,7 +16,8 @@ type CouplePageProps = {
 };
 
 export default function CouplePage({ params }: CouplePageProps) {
-  const couple = getCoupleBySlug(params.slug);
+  const slug = params.slug;
+  const couple = getCoupleBySlug(slug);
 
   if (!couple) {
     notFound();
