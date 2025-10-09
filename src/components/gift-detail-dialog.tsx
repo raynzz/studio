@@ -1,4 +1,3 @@
-
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
@@ -7,7 +6,7 @@ import type { Gift } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Gift as GiftIcon, CheckCircle2, BotMessageSquare, Loader } from 'lucide-react';
+import { Gift as GiftIcon, CheckCircle2, BotMessageSquare, Loader, ArrowLeft, PartyPopper } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Input } from './ui/input';
@@ -15,6 +14,10 @@ import { useToast } from '@/hooks/use-toast';
 import { generateThankYouNote } from '@/ai/flows/generate-thank-you-note';
 import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
+import { MercadoPagoIcon } from './icons/mercadopago';
+import { BankIcon } from './icons/bank';
+
+type CheckoutStep = 'details' | 'form' | 'confirmation';
 
 export default function GiftDetailDialog({ gift }: { gift: Gift }) {
   const { toast } = useToast();
@@ -22,28 +25,30 @@ export default function GiftDetailDialog({ gift }: { gift: Gift }) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [thankYouNote, setThankYouNote] = useState('');
   const [giverName, setGiverName] = useState('');
+  const [checkoutStep, setCheckoutStep] = useState<CheckoutStep>('details');
+  const [checkoutAmount, setCheckoutAmount] = useState(0);
 
   const isCompleted = gift.status === 'completed';
   const progress = gift.targetAmount > 0 ? (gift.amountRaised / gift.targetAmount) * 100 : 0;
   const settings = getSettings();
   const giftImage = PlaceHolderImages.find(p => p.imageUrl === gift.imageUrl);
 
-  const handleContribution = () => {
-    const amount = parseFloat(contributionAmount);
+  const handleGiftAction = (amount: number) => {
     if (isNaN(amount) || amount <= 0) {
       toast({
         variant: 'destructive',
         title: 'Monto inválido',
-        description: 'Por favor, ingresá un monto válido para tu aporte.',
+        description: 'Por favor, ingresá un monto válido.',
       });
       return;
     }
-    // Lógica para procesar el pago...
-    toast({
-      title: '¡Gracias por tu aporte!',
-      description: `Has aportado ${formatCurrency(amount, settings.currency)}.`,
-    });
-    setContributionAmount('');
+    setCheckoutAmount(amount);
+    setCheckoutStep('form');
+  };
+
+  const handleConfirmPayment = () => {
+    // Aquí iría la lógica real de procesamiento de pago
+    setCheckoutStep('confirmation');
   };
 
   const handleGenerateNote = async () => {
@@ -76,9 +81,8 @@ export default function GiftDetailDialog({ gift }: { gift: Gift }) {
     }
   };
 
-  return (
-    <DialogContent className="max-w-3xl">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+  const renderDetailsView = () => (
+     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="flex flex-col">
           <div className="relative aspect-square w-full rounded-lg overflow-hidden">
             <Image
@@ -164,14 +168,14 @@ export default function GiftDetailDialog({ gift }: { gift: Gift }) {
                       value={contributionAmount}
                       onChange={(e) => setContributionAmount(e.target.value)}
                     />
-                    <Button onClick={handleContribution}>
+                    <Button onClick={() => handleGiftAction(parseFloat(contributionAmount))}>
                       <GiftIcon className="mr-2 h-4 w-4" />
                       Aportar
                     </Button>
                   </div>
                 </>
               ) : (
-                <Button className="w-full text-lg py-6">
+                <Button className="w-full text-lg py-6" onClick={() => handleGiftAction(gift.targetAmount)}>
                   <GiftIcon className="mr-2 h-5 w-5" />
                   Regalar {formatCurrency(gift.targetAmount, settings.currency)}
                 </Button>
@@ -187,6 +191,67 @@ export default function GiftDetailDialog({ gift }: { gift: Gift }) {
 
         </div>
       </div>
+  );
+
+  const renderCheckoutForm = () => (
+    <div>
+        <Button variant="ghost" size="sm" onClick={() => setCheckoutStep('details')} className="mb-4">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Volver al regalo
+        </Button>
+        <div className="text-center mb-6">
+            <h2 className="text-2xl font-headline">Estás regalando</h2>
+            <p className="text-4xl font-bold text-primary">{formatCurrency(checkoutAmount, settings.currency)}</p>
+            <p className="text-muted-foreground">para "{gift.title}"</p>
+        </div>
+        
+        <div className="space-y-4 max-w-md mx-auto">
+            <h3 className="font-semibold text-lg">Tus datos</h3>
+            <div className="space-y-2">
+                <Label htmlFor="checkoutGiverName">Tu nombre completo</Label>
+                <Input id="checkoutGiverName" placeholder="Ej: Juan Pérez" />
+            </div>
+             <div className="space-y-2">
+                <Label htmlFor="checkoutGiverEmail">Tu email</Label>
+                <Input id="checkoutGiverEmail" type="email" placeholder="juan.perez@email.com" />
+            </div>
+            <div className="space-y-2">
+                <Label htmlFor="checkoutMessage">Mensaje para la pareja (opcional)</Label>
+                <Textarea id="checkoutMessage" placeholder="¡Muchas felicidades en su día!" />
+            </div>
+
+            <div className="pt-4">
+                <h3 className="font-semibold text-lg">Seleccioná tu método de pago</h3>
+                 <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Button variant="outline" className="h-20 flex-col gap-2" onClick={handleConfirmPayment}>
+                        <MercadoPagoIcon className="h-8 w-auto" />
+                        <span>Pagar con Mercado Pago</span>
+                    </Button>
+                    <Button variant="outline" className="h-20 flex-col gap-2" onClick={handleConfirmPayment}>
+                        <BankIcon className="h-8 w-auto" />
+                        <span>Transferencia Bancaria</span>
+                    </Button>
+                </div>
+            </div>
+        </div>
+    </div>
+  );
+
+  const renderConfirmation = () => (
+    <div className="text-center py-10">
+        <PartyPopper className="mx-auto h-16 w-16 text-primary mb-4" />
+        <h2 className="text-3xl font-headline mb-2">¡Tu regalo fue enviado!</h2>
+        <p className="text-muted-foreground mb-6">Muchas gracias por ser parte de este momento tan especial.</p>
+        <p className="font-semibold text-lg">Recibirás un email con los detalles de tu contribución.</p>
+    </div>
+  );
+
+
+  return (
+    <DialogContent className="max-w-3xl">
+      {checkoutStep === 'details' && renderDetailsView()}
+      {checkoutStep === 'form' && renderCheckoutForm()}
+      {checkoutStep === 'confirmation' && renderConfirmation()}
     </DialogContent>
   );
 }
