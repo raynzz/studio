@@ -40,9 +40,11 @@ export default function DashboardPage() {
     <div className="container mx-auto px-4 py-12">
       <div className="flex justify-between items-center mb-10">
         <h1 className="font-headline text-4xl md:text-5xl">Tu Panel</h1>
-        <Button>
-          <PlusCircle className="mr-2 h-5 w-5" />
-          Crear Nueva Lista
+        <Button asChild>
+          <Link href="/dashboard/crear-lista">
+            <PlusCircle className="mr-2 h-5 w-5" />
+            Crear Nueva Lista
+          </Link>
         </Button>
       </div>
 
@@ -72,7 +74,7 @@ export default function DashboardPage() {
                         {couple.names.person1.first} & {couple.names.person2.first}
                     </CardTitle>
                     <CardDescription className="mt-2">
-                        <Link href={`/lista/${couple.slug}`} className="text-sm text-muted-foreground hover:underline">
+                        <Link href={`/lista/${couple.slug}`} className="text-sm text-muted-foreground hover:underline" target="_blank">
                             /lista/{couple.slug}
                         </Link>
                     </CardDescription>
@@ -83,11 +85,11 @@ export default function DashboardPage() {
                             <p className="text-2xl font-bold">{completedGifts}/{totalGifts}</p>
                             <p className="text-sm text-muted-foreground">Regalos recibidos</p>
                         </div>
-                        <div className="p-4 rounded-lg bg-accent/50">
+                        <Link href={`/dashboard/lista/${couple.slug}`} className="block p-4 rounded-lg bg-accent/50 hover:bg-accent transition-colors">
                             <Settings className="mx-auto h-8 w-8 text-primary mb-2" />
                              <p className="text-2xl font-bold">&nbsp;</p>
                             <p className="text-sm text-muted-foreground">Administrar</p>
-                        </div>
+                        </Link>
                     </div>
                 </CardContent>
               </Card>
@@ -96,14 +98,16 @@ export default function DashboardPage() {
         </div>
       ) : (
         <Card className="text-center py-16">
-          <CardContent>
+          <CardContent className="pt-6">
             <CardTitle className="font-headline text-3xl">¡Bienvenido/a a A-Listate!</CardTitle>
             <CardDescription className="max-w-md mx-auto mt-2">
                 Parece que todavía no tenés ninguna lista de casamiento. ¿Listo/a para empezar a crear la tuya?
             </CardDescription>
-            <Button className="mt-6">
-              <PlusCircle className="mr-2 h-5 w-5" />
-              Crear mi Primera Lista
+            <Button className="mt-6" asChild>
+              <Link href="/dashboard/crear-lista">
+                <PlusCircle className="mr-2 h-5 w-5" />
+                Crear mi Primera Lista
+              </Link>
             </Button>
           </CardContent>
         </Card>
