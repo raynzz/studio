@@ -79,7 +79,11 @@ export default function AdminListPage({ params }: AdminListPageProps) {
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground mb-4">Editá, agregá o eliminá regalos de tu lista.</p>
-            <Button><PlusCircle className="mr-2"/>Agregar Regalo</Button>
+            <Button asChild>
+              <Link href={`/dashboard/lista/${params.slug}/agregar-regalo`}>
+                <PlusCircle className="mr-2"/>Agregar Regalo
+              </Link>
+            </Button>
           </CardContent>
         </Card>
         <Card className="hover:shadow-lg transition-shadow">
@@ -88,16 +92,20 @@ export default function AdminListPage({ params }: AdminListPageProps) {
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground mb-4">Informá a tus invitados sobre la ceremonia y la fiesta.</p>
-            <Button variant="secondary">Editar Eventos</Button>
+            <Button variant="secondary" asChild>
+                <Link href={`/dashboard/lista/${params.slug}/gestionar-eventos`}>Editar Eventos</Link>
+            </Button>
           </CardContent>
         </Card>
          <Card className="hover:shadow-lg transition-shadow">
           <CardHeader>
-            <CardTitle className="flex items-center"><Images className="mr-3 h-6 w-6 text-primary"/> Subir Fotos</CardTitle>
+            <CardTitle className="flex items-center"><Images className="mr-3 h-6 w-6 text-primary"/> Galería de Fotos</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground mb-4">Compartí tus momentos favoritos con tus invitados.</p>
-            <Button variant="secondary">Ir a Galería</Button>
+            <Button variant="secondary" asChild>
+              <Link href={`/dashboard/lista/${params.slug}/galeria`}>Ir a Galería</Link>
+            </Button>
           </CardContent>
         </Card>
         <Card className="hover:shadow-lg transition-shadow">
@@ -106,7 +114,9 @@ export default function AdminListPage({ params }: AdminListPageProps) {
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground mb-4">Personalizá la URL, los nombres y más.</p>
-            <Button variant="secondary">Configurar</Button>
+            <Button variant="secondary" asChild>
+                <Link href={`/dashboard/lista/${params.slug}/ajustes`}>Configurar</Link>
+            </Button>
           </CardContent>
         </Card>
       </div>
