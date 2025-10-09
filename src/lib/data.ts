@@ -1,4 +1,4 @@
-import type { AppData, Couple } from '@/lib/types';
+import type { AppData, Wishlist } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://picsum.photos/seed/error/400/300';
@@ -20,15 +20,13 @@ const data: AppData = {
       allowOverfundingDefault: false
     }
   },
-  couples: {
-    "raynerteran": {
-      "id": "cpl_raynerteran",
-      "slug": "raynerteran",
+  lists: {
+    "ana-mis-30": {
+      "id": "lst_ana_30",
+      "slug": "ana-mis-30",
+      "title": "¡Mis 30!",
       "public": true,
-      "names": {
-        "person1": { "first": "Rayner", "last": "Terán" },
-        "person2": { "first": "Gabriela", "last": "Ferrer" }
-      },
+      "creator": { "first": "Ana", "last": "Pérez" },
       "activation": {
         "status": "active"
       },
@@ -39,19 +37,12 @@ const data: AppData = {
         "showShare": true
       },
       "events": {
-        "ceremony": {
-          "published": true,
-          "name": "Parroquia Nuestra Señora de la Guardia",
-          "addressText": "Carlos Francisco Melo 2902, B1602CXE Florida, Provincia de Buenos Aires, Argentina",
-          "geo": { "lat": -34.53473, "lng": -58.49012 },
-          "datetime": "2025-12-06T17:30:00-03:00"
-        },
         "party": {
           "published": true,
-          "name": "Darwin Buen Ayre",
-          "addressText": "B1609 Boulogne, Provincia de Buenos Aires, Argentina",
-          "geo": { "lat": -34.51045, "lng": -58.55673 },
-          "datetime": "2025-12-06T19:00:00-03:00"
+          "name": "Festejo de cumple",
+          "addressText": "Salón SUM, Av. Siempreviva 123",
+          "geo": { "lat": -34.53473, "lng": -58.49012 },
+          "datetime": "2024-11-15T21:00:00-03:00"
         }
       },
       "gallery": {
@@ -62,27 +53,27 @@ const data: AppData = {
         "videos": []
       },
       "gifts": {
-        "gft_lvj_001": {
-          "id": "gft_lvj_001",
-          "title": "Lavavajillas",
-          "description": "Un lavavajillas para hacer nuestra vida más fácil. ¡Menos tiempo lavando, más tiempo para nosotros! Nos ayudará a mantener la cocina reluciente y a disfrutar más de nuestras comidas juntos.",
-          "category": "Electrodomésticos",
+        "gft_viaje_001": {
+          "id": "gft_viaje_001",
+          "title": "Pasaje a la Patagonia",
+          "description": "Un pasaje para mi próxima aventura por el sur. ¡Naturaleza, trekking y aire puro! Ayudame a cumplir este sueño.",
+          "category": "Viajes",
           "imageUrl": getImage("gift_lavavajillas"),
           "type": "shared",
-          "targetAmount": 600000,
-          "amountRaised": 150000,
+          "targetAmount": 250000,
+          "amountRaised": 50000,
           "allowOverfunding": false,
           "status": "partial",
           "contributions": {}
         },
-        "gft_trg_002": {
-          "id": "gft_trg_002",
-          "title": "Tragos en rooftop de Nueva York",
-          "description": "¡Ayudanos a brindar por nuestro amor con unas vistas espectaculares de la Gran Manzana! Un momento inolvidable en nuestra luna de miel, disfrutando de un atardecer y la magia de Nueva York.",
-          "category": "Luna de miel",
+        "gft_curso_002": {
+          "id": "gft_curso_002",
+          "title": "Curso de Fotografía",
+          "description": "Para capturar mejores momentos. Un curso para perfeccionar mi técnica y poder compartir fotos cada vez más lindas de mis viajes y experiencias.",
+          "category": "Hobbies",
           "imageUrl": getImage("gift_ny_rooftop"),
           "type": "single",
-          "targetAmount": 130000,
+          "targetAmount": 85000,
           "amountRaised": 0,
           "allowOverfunding": false,
           "status": "available",
@@ -90,71 +81,74 @@ const data: AppData = {
         }
       },
       "share": {
-        "publicUrl": "https://alistate.net/lista/raynerteran",
+        "publicUrl": "https://alistate.net/lista/ana-mis-30",
         "links": {
-          "whatsapp": "https://wa.me/?text=https%3A%2F%2Falistate.net%2Flista%2Fraynerteran",
-          "facebook": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Falistate.net%2Flista%2Fraynerteran"
+          "whatsapp": "https://wa.me/?text=https%3A%2F%2Falistate.net%2Flista%2Fana-mis-30",
+          "facebook": "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Falistate.net%2Flista%2Fana-mis-30"
         }
       }
     },
-    "joseysofia": {
-      "id": "cpl_joseysofia",
-      "slug": "jose-wright-sofia-caballero",
+    "proyecto-solidario": {
+      "id": "lst_solidario",
+      "slug": "proyecto-juntos",
+      "title": "Proyecto Juntos",
       "public": true,
-      "names": {
-        "person1": { "first": "José", "last": "Wright" },
-        "person2": { "first": "Sofía", "last": "Caballero" }
-      },
+      "creator": { "first": "Comedor", "last": "Sonrisas" },
       "activation": { "status": "active" },
-      "tabs": { "showGifts": true, "showGallery": true, "showEvents": true, "showShare": true },
+      "tabs": { "showGifts": true, "showGallery": true, "showEvents": false, "showShare": true },
       "events": {},
       "gallery": { "coverUrl": getImage("cover_joseysofia"), "images": [], "videos": [] },
       "gifts": {
-        "gft_mix_101": {
-          "id": "gft_mix_101",
-          "title": "Set de Sábanas Premium",
-          "description": "Para que nuestras noches de recién casados sean aún más especiales. Un juego de sábanas suaves y de alta calidad para empezar nuestros días con la mejor energía.",
-          "category": "Textiles",
+        "gft_alimentos_101": {
+          "id": "gft_alimentos_101",
+          "title": "Compra de alimentos no perecederos",
+          "description": "Tu aporte se destinará a la compra de alimentos para las familias que asisten al comedor. ¡Cada colaboración suma!",
+          "category": "Donaciones",
           "imageUrl": getImage("gift_sabanas"),
-          "type": "single",
-          "targetAmount": 95000,
-          "amountRaised": 95000,
-          "allowOverfunding": false,
+          "type": "shared",
+          "targetAmount": 150000,
+          "amountRaised": 150000,
+          "allowOverfunding": true,
           "status": "completed",
           "contributions": {}
         },
-        "gft_cmp_102": {
-          "id": "gft_cmp_102",
-          "title": "Aporte para Heladera",
-          "description": "¡Una heladera nueva para nuestro nidito de amor! Tu aporte nos ayudará a conservar nuestros alimentos y a preparar comidas deliciosas para recibir a nuestros seres queridos.",
-          "category": "Electrodomésticos",
+        "gft_utiles_102": {
+          "id": "gft_utiles_102",
+          "title": "Aporte para útiles escolares",
+          "description": "Colaborá para que los chicos y chicas del barrio puedan empezar las clases con todo lo que necesitan en sus mochilas.",
+          "category": "Donaciones",
           "imageUrl": getImage("gift_heladera"),
           "type": "shared",
-          "targetAmount": 700000,
-          "amountRaised": 320000,
+          "targetAmount": 200000,
+          "amountRaised": 75000,
           "allowOverfunding": true,
           "status": "partial",
           "contributions": {}
         }
       },
       "share": {
-        "publicUrl": "https://alistate.net/lista/jose-wright-sofia-caballero",
+        "publicUrl": "https://alistate.net/lista/proyecto-juntos",
         "links": {
-          "whatsapp": "https://wa.me/?text=https%3A%2F%2Falistate.net%2Flista%2Fjose-wright-sofia-caballero"
+          "whatsapp": "https://wa.me/?text=https%3A%2F%2Falistate.net%2Flista%2Fproyecto-juntos"
         }
       }
     }
   }
 };
 
-export function getCouples(): Couple[] {
-  return Object.values(data.couples).filter(
-    (couple) => couple.public && couple.activation.status === 'active'
+export function getLists(): Wishlist[] {
+  return Object.values(data.lists).filter(
+    (list) => list.public && list.activation.status === 'active'
   );
 }
 
-export function getCoupleBySlug(slug: string): Couple | undefined {
-  return Object.values(data.couples).find((couple) => couple.slug === slug);
+// Simulates fetching lists for a logged-in user
+export function getListsForUser(): Wishlist[] {
+    return Object.values(data.lists).slice(0, 1);
+}
+
+export function getListBySlug(slug: string): Wishlist | undefined {
+  return Object.values(data.lists).find((list) => list.slug === slug);
 }
 
 export function getSettings() {

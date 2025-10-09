@@ -1,24 +1,24 @@
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
-import type { Couple } from '@/lib/types';
+import type { Wishlist } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Calendar, Clock, MapPin } from 'lucide-react';
 
-export default function EventsTab({ couple }: { couple: Couple }) {
-  const events = Object.values(couple.events).filter(event => event.published);
+export default function EventsTab({ list }: { list: Wishlist }) {
+  const events = Object.values(list.events).filter(event => event.published);
 
   if (events.length === 0) {
     return (
       <div className="text-center py-16 text-muted-foreground">
-        <h3 className="text-2xl font-headline">Nuestros Eventos</h3>
-        <p>Pronto compartiremos los detalles de la celebración. ¡Gracias por tu paciencia!</p>
+        <h3 className="text-2xl font-headline">Eventos</h3>
+        <p>Aún no hay eventos cargados en esta lista.</p>
       </div>
     );
   }
 
   return (
     <div>
-      <h2 className="text-4xl font-headline text-center mb-10">Agenda de la Boda</h2>
+      <h2 className="text-4xl font-headline text-center mb-10">Agenda del Evento</h2>
       <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
         {events.map((event, index) => {
           const eventDate = new Date(event.datetime);

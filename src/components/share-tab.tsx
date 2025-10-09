@@ -1,5 +1,5 @@
 'use client';
-import type { Couple } from '@/lib/types';
+import type { Wishlist } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -14,9 +14,9 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 
-export default function ShareTab({ couple }: { couple: Couple }) {
+export default function ShareTab({ list }: { list: Wishlist }) {
   const { toast } = useToast();
-  const publicUrl = couple.share.publicUrl;
+  const publicUrl = list.share.publicUrl;
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(publicUrl);
@@ -28,10 +28,10 @@ export default function ShareTab({ couple }: { couple: Couple }) {
 
   return (
     <div>
-      <h2 className="text-4xl font-headline text-center mb-10">Compartí Nuestra Alegría</h2>
+      <h2 className="text-4xl font-headline text-center mb-10">Compartí tu Lista</h2>
       <Card className="max-w-xl mx-auto">
         <CardHeader>
-          <CardTitle className="text-xl">Enlace a nuestra lista</CardTitle>
+          <CardTitle className="text-xl">Enlace a tu lista</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex gap-2">
@@ -41,7 +41,7 @@ export default function ShareTab({ couple }: { couple: Couple }) {
             </Button>
           </div>
           <div className="mt-6 flex justify-center gap-4">
-            <a href={`https://wa.me/?text=¡Te%20invitamos%20a%20nuestra%20lista%20de%20casamiento!%20${encodeURIComponent(publicUrl)}`} target="_blank" rel="noopener noreferrer">
+            <a href={`https://wa.me/?text=¡Te%20invito%20a%20ver%20mi%20lista%20de%20deseos!%20${encodeURIComponent(publicUrl)}`} target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="icon" className="h-12 w-12 rounded-full">
                 <WhatsAppIcon className="h-6 w-6" />
               </Button>
@@ -51,7 +51,7 @@ export default function ShareTab({ couple }: { couple: Couple }) {
                 <Facebook className="h-6 w-6" />
               </Button>
             </a>
-             <a href={`mailto:?subject=Nuestra%20lista%20de%20casamiento&body=¡Te%20invitamos%20a%20nuestra%20lista%20de%20casamiento!%20${encodeURIComponent(publicUrl)}`} target="_blank" rel="noopener noreferrer">
+             <a href={`mailto:?subject=Mi%20lista%20de%20deseos&body=¡Te%20invito%20a%20ver%20mi%20lista%20de%20deseos!%20${encodeURIComponent(publicUrl)}`} target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="icon" className="h-12 w-12 rounded-full">
                 <Mail className="h-6 w-6" />
               </Button>

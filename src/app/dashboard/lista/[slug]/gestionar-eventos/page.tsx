@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { getCoupleBySlug } from '@/lib/data';
+import { getListBySlug } from '@/lib/data';
 import { Trash } from 'lucide-react';
 
 const eventSchema = z.object({
@@ -34,12 +34,12 @@ export default function ManageEventsPage({ params }: { params: { slug: string } 
   const { toast } = useToast();
   const router = useRouter();
   const slug = params.slug;
-  const couple = getCoupleBySlug(slug);
+  const list = getListBySlug(slug);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      events: couple ? Object.values(couple.events).map(e => ({...e, datetime: e.datetime.substring(0,16)})) : [],
+      events: list ? Object.values(list.events).map(e => ({...e, datetime: e.datetime.substring(0,16)})) : [],
     },
   });
   
@@ -63,8 +63,8 @@ export default function ManageEventsPage({ params }: { params: { slug: string } 
         <h1 className="font-headline text-4xl md:text-5xl mb-10">Gestionar Eventos</h1>
         <Card className="max-w-3xl mx-auto">
             <CardHeader>
-                <CardTitle>Editá los eventos de tu boda</CardTitle>
-                <CardDescription>Añadí o modificá la información de la ceremonia, fiesta y otros momentos importantes.</CardDescription>
+                <CardTitle>Editá los eventos de tu lista</CardTitle>
+                <CardDescription>Añadí o modificá la información de momentos importantes relacionados a tu lista.</CardDescription>
             </CardHeader>
             <CardContent>
                 <Form {...form}>
@@ -79,7 +79,7 @@ export default function ManageEventsPage({ params }: { params: { slug: string } 
                                         <FormItem>
                                             <FormLabel>Nombre del Evento</FormLabel>
                                             <FormControl>
-                                                <Input placeholder="Ej: Ceremonia Religiosa" {...field} />
+                                                <Input placeholder="Ej: Festejo de cumpleaños" {...field} />
                                             </FormControl>
                                             <FormMessage />
                                         </FormItem>
@@ -105,7 +105,7 @@ export default function ManageEventsPage({ params }: { params: { slug: string } 
                                         <FormItem>
                                             <FormLabel>Dirección</FormLabel>
                                             <FormControl>
-                                                <Input placeholder="Ej: Parroquia del Carmen, Salta 1234" {...field} />
+                                                <Input placeholder="Ej: Salón SUM, Av. Siempreviva 123" {...field} />
                                             </FormControl>
                                             <FormMessage />
                                         </FormItem>

@@ -1,10 +1,11 @@
-export interface Couple {
+export interface Wishlist {
   id: string;
   slug: string;
   public: boolean;
-  names: {
-    person1: { first: string; last: string };
-    person2: { first: string; last: string };
+  title: string;
+  creator: {
+    first: string;
+    last: string;
   };
   activation: {
     status: 'pending' | 'active';
@@ -48,7 +49,7 @@ export interface GalleryAsset {
 }
 
 export interface Gift {
-  id: string;
+  id:string;
   title: string;
   description: string;
   category: string;
@@ -73,11 +74,11 @@ export interface Contribution {
   receiptUrl: string | null;
 }
 
-export interface CouplesData {
-  [key: string]: Couple;
+export interface ListsData {
+  [key: string]: Wishlist;
 }
 
 export interface AppData {
   settings: any;
-  couples: CouplesData;
+  lists: ListsData;
 }

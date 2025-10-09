@@ -1,7 +1,7 @@
 'use client';
 
 import { notFound } from 'next/navigation';
-import { getCoupleBySlug } from '@/lib/data';
+import { getListBySlug } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Gift, CalendarDays, Images, Settings, Eye, PlusCircle, BarChartHorizontal } from 'lucide-react';
@@ -15,25 +15,25 @@ type AdminListPageProps = {
 
 export default function AdminListPage({ params }: AdminListPageProps) {
   const slug = params.slug;
-  const couple = getCoupleBySlug(slug);
+  const list = getListBySlug(slug);
 
-  if (!couple) {
+  if (!list) {
     notFound();
   }
   
-  const totalGifts = Object.keys(couple.gifts).length;
-  const completedGifts = Object.values(couple.gifts).filter(g => g.status === 'completed').length;
-  const totalRaised = Object.values(couple.gifts).reduce((sum, gift) => sum + gift.amountRaised, 0);
+  const totalGifts = Object.keys(list.gifts).length;
+  const completedGifts = Object.values(list.gifts).filter(g => g.status === 'completed').length;
+  const totalRaised = Object.values(list.gifts).reduce((sum, gift) => sum + gift.amountRaised, 0);
 
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="flex justify-between items-start mb-10">
         <div>
           <h1 className="font-headline text-4xl md:text-5xl">Administrar Lista</h1>
-          <p className="text-xl text-muted-foreground mt-2">{couple.names.person1.first} & {couple.names.person2.first}</p>
+          <p className="text-xl text-muted-foreground mt-2">{list.title}</p>
         </div>
         <Button variant="outline" asChild>
-          <Link href={`/lista/${couple.slug}`} target="_blank">
+          <Link href={`/lista/${list.slug}`} target="_blank">
             <Eye className="mr-2 h-5 w-5" />
             Ver Página Pública
           </Link>
@@ -94,7 +94,7 @@ export default function AdminListPage({ params }: AdminListPageProps) {
             <CardTitle className="flex items-center"><CalendarDays className="mr-3 h-6 w-6 text-primary"/> Gestionar Eventos</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-muted-foreground mb-4">Informá a tus invitados sobre la ceremonia y la fiesta.</p>
+            <p className="text-muted-foreground mb-4">Informá a tus invitados sobre los eventos relacionados.</p>
             <Button variant="secondary" asChild>
                 <Link href={`/dashboard/lista/${slug}/gestionar-eventos`}>Editar Eventos</Link>
             </Button>
@@ -116,7 +116,7 @@ export default function AdminListPage({ params }: AdminListPageProps) {
             <CardTitle className="flex items-center"><Settings className="mr-3 h-6 w-6 text-primary"/> Ajustes de la Lista</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-muted-foreground mb-4">Personalizá la URL, los nombres y más.</p>
+            <p className="text-muted-foreground mb-4">Personalizá la URL, tu nombre y más.</p>
             <Button variant="secondary" asChild>
                 <Link href={`/dashboard/lista/${slug}/ajustes`}>Configurar</Link>
             </Button>

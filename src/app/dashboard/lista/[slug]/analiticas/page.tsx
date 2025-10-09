@@ -1,6 +1,6 @@
 'use client';
 import { notFound } from 'next/navigation';
-import { getCoupleBySlug, formatCurrency } from '@/lib/data';
+import { getListBySlug, formatCurrency } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Progress } from '@/components/ui/progress';
@@ -50,13 +50,13 @@ const chartConfig = {
 
 export default function AnalyticsPage({ params }: AnalyticsPageProps) {
   const slug = params.slug;
-  const couple = getCoupleBySlug(slug);
+  const list = getListBySlug(slug);
 
-  if (!couple) {
+  if (!list) {
     notFound();
   }
 
-  const gifts = Object.values(couple.gifts);
+  const gifts = Object.values(list.gifts);
   const totalRaised = gifts.reduce((sum, gift) => sum + gift.amountRaised, 0);
   const totalContributions = 12; // Dato simulado
   const averageContribution = totalContributions > 0 ? totalRaised / totalContributions : 0;
@@ -87,7 +87,7 @@ export default function AnalyticsPage({ params }: AnalyticsPageProps) {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalContributions}</div>
-            <p className="text-xs text-muted-foreground">Invitados que han participado</p>
+            <p className="text-xs text-muted-foreground">Personas que han participado</p>
           </CardContent>
         </Card>
         <Card>
@@ -132,7 +132,7 @@ export default function AnalyticsPage({ params }: AnalyticsPageProps) {
         <Card>
             <CardHeader>
                 <CardTitle>Métodos de Pago Utilizados</CardTitle>
-                <CardDescription>Distribución de los métodos de pago elegidos por los invitados.</CardDescription>
+                <CardDescription>Distribución de los métodos de pago elegidos.</CardDescription>
             </CardHeader>
             <CardContent className="flex items-center justify-center">
                 <ChartContainer config={chartConfig} className="min-h-[200px] w-full max-w-xs">

@@ -5,8 +5,8 @@ import Footer from '@/components/layout/footer';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'A-Listate | Listas de Casamiento y Regalos',
-  description: 'Creá tu lista de casamiento de forma fácil y personalizada. Compartí con tus invitados y recibí regalos de forma segura.',
+  title: 'A-Listate | Listas de Deseos y Regalos',
+  description: 'Creá tu lista de deseos de forma fácil y personalizada. Compartí y recibí regalos de forma segura.',
 };
 
 export default function RootLayout({

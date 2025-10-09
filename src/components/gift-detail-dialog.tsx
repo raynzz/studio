@@ -66,7 +66,7 @@ export default function GiftDetailDialog({ gift }: { gift: Gift }) {
       const result = await generateThankYouNote({
         giftTitle: gift.title,
         giverName: giverName,
-        coupleNames: 'la pareja', // Esto debería ser dinámico
+        coupleNames: 'el creador de la lista', // Esto debería ser dinámico
       });
       setThankYouNote(result.thankYouNote);
     } catch (error) {
@@ -103,7 +103,7 @@ export default function GiftDetailDialog({ gift }: { gift: Gift }) {
           </div>
            <div className="mt-4 p-4 border rounded-lg bg-slate-50">
               <h3 className="font-semibold text-lg mb-2 flex items-center"><BotMessageSquare className="mr-2 h-5 w-5 text-primary" /> Sugerencia de nota de agradecimiento</h3>
-              <p className="text-sm text-muted-foreground mb-3">¿Sos la pareja? Ingresá el nombre de quien te hace el regalo y generá una nota de agradecimiento con IA.</p>
+              <p className="text-sm text-muted-foreground mb-3">¿Sos el creador? Ingresá el nombre de quien te hace el regalo y generá una nota de agradecimiento con IA.</p>
               <div className="flex flex-col space-y-2">
                 <Label htmlFor="giverName" className="text-sm font-medium">Nombre de quien regala</Label>
                 <Input 
@@ -216,8 +216,8 @@ export default function GiftDetailDialog({ gift }: { gift: Gift }) {
                 <Input id="checkoutGiverEmail" type="email" placeholder="juan.perez@email.com" />
             </div>
             <div className="space-y-2">
-                <Label htmlFor="checkoutMessage">Mensaje para la pareja (opcional)</Label>
-                <Textarea id="checkoutMessage" placeholder="¡Muchas felicidades en su día!" />
+                <Label htmlFor="checkoutMessage">Mensaje (opcional)</Label>
+                <Textarea id="checkoutMessage" placeholder="¡Muchas felicidades!" />
             </div>
 
             <div className="pt-4">

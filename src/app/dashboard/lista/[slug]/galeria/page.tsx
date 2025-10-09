@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { getCoupleBySlug } from '@/lib/data';
+import { getListBySlug } from '@/lib/data';
 import { Trash, Upload } from 'lucide-react';
 import Image from 'next/image';
 
@@ -34,13 +34,13 @@ export default function ManageGalleryPage({ params }: { params: { slug: string }
   const { toast } = useToast();
   const router = useRouter();
   const slug = params.slug;
-  const couple = getCoupleBySlug(slug);
+  const list = getListBySlug(slug);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      coverUrl: couple?.gallery.coverUrl || '',
-      images: couple?.gallery.images || [],
+      coverUrl: list?.gallery.coverUrl || '',
+      images: list?.gallery.images || [],
     },
   });
   
@@ -95,7 +95,7 @@ export default function ManageGalleryPage({ params }: { params: { slug: string }
                 <Card>
                     <CardHeader>
                         <CardTitle>Imágenes de la Galería</CardTitle>
-                        <CardDescription>Añadí las fotos que querés compartir con tus invitados.</CardDescription>
+                        <CardDescription>Añadí las fotos que querés compartir.</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-6">
                         {fields.map((field, index) => (
