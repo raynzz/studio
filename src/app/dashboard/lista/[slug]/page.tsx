@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { getCoupleBySlug } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Gift, CalendarDays, Images, Settings, Eye, PlusCircle } from 'lucide-react';
+import { Gift, CalendarDays, Images, Settings, Eye, PlusCircle, BarChartHorizontal } from 'lucide-react';
 import Link from 'next/link';
 
 type AdminListPageProps = {
@@ -116,6 +116,17 @@ export default function AdminListPage({ params }: AdminListPageProps) {
             <p className="text-muted-foreground mb-4">Personalizá la URL, los nombres y más.</p>
             <Button variant="secondary" asChild>
                 <Link href={`/dashboard/lista/${params.slug}/ajustes`}>Configurar</Link>
+            </Button>
+          </CardContent>
+        </Card>
+        <Card className="hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <CardTitle className="flex items-center"><BarChartHorizontal className="mr-3 h-6 w-6 text-primary"/> Analíticas</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-muted-foreground mb-4">Revisá las métricas y el rendimiento de tu lista.</p>
+            <Button variant="secondary" asChild>
+                <Link href={`/dashboard/lista/${params.slug}/analiticas`}>Ver Analíticas</Link>
             </Button>
           </CardContent>
         </Card>
