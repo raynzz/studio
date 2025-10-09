@@ -50,6 +50,7 @@ export interface GalleryAsset {
 export interface Gift {
   id: string;
   title: string;
+  description: string;
   category: string;
   imageUrl: string;
   type: 'single' | 'shared';

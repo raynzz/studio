@@ -65,6 +65,7 @@ const data: AppData = {
         "gft_lvj_001": {
           "id": "gft_lvj_001",
           "title": "Lavavajillas",
+          "description": "Un lavavajillas para hacer nuestra vida más fácil. ¡Menos tiempo lavando, más tiempo para nosotros! Nos ayudará a mantener la cocina reluciente y a disfrutar más de nuestras comidas juntos.",
           "category": "Electrodomésticos",
           "imageUrl": getImage("gift_lavavajillas"),
           "type": "shared",
@@ -77,6 +78,7 @@ const data: AppData = {
         "gft_trg_002": {
           "id": "gft_trg_002",
           "title": "Tragos en rooftop de Nueva York",
+          "description": "¡Ayudanos a brindar por nuestro amor con unas vistas espectaculares de la Gran Manzana! Un momento inolvidable en nuestra luna de miel, disfrutando de un atardecer y la magia de Nueva York.",
           "category": "Luna de miel",
           "imageUrl": getImage("gift_ny_rooftop"),
           "type": "single",
@@ -111,6 +113,7 @@ const data: AppData = {
         "gft_mix_101": {
           "id": "gft_mix_101",
           "title": "Set de Sábanas Premium",
+          "description": "Para que nuestras noches de recién casados sean aún más especiales. Un juego de sábanas suaves y de alta calidad para empezar nuestros días con la mejor energía.",
           "category": "Textiles",
           "imageUrl": getImage("gift_sabanas"),
           "type": "single",
@@ -123,6 +126,7 @@ const data: AppData = {
         "gft_cmp_102": {
           "id": "gft_cmp_102",
           "title": "Aporte para Heladera",
+          "description": "¡Una heladera nueva para nuestro nidito de amor! Tu aporte nos ayudará a conservar nuestros alimentos y a preparar comidas deliciosas para recibir a nuestros seres queridos.",
           "category": "Electrodomésticos",
           "imageUrl": getImage("gift_heladera"),
           "type": "shared",
