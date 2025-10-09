@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z
   .object({
@@ -40,6 +41,7 @@ const formSchema = z
 
 export default function RegisterPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -58,6 +60,7 @@ export default function RegisterPage() {
       title: '¡Cuenta creada!',
       description: 'Tu cuenta ha sido creada exitosamente. Ahora podés iniciar sesión.',
     });
+    router.push('/login');
   }
 
   return (

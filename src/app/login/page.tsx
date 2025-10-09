@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Por favor, ingresá un email válido.' }),
@@ -30,6 +31,7 @@ const formSchema = z.object({
 
 export default function LoginPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -45,6 +47,9 @@ export default function LoginPage() {
       title: '¡Bienvenido/a de nuevo!',
       description: 'Has iniciado sesión correctamente.',
     });
+    // Simulamos el inicio de sesión
+    localStorage.setItem('userLoggedIn', 'true');
+    router.push('/dashboard');
   }
 
   return (
