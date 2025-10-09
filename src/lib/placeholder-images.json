@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "cover_raynerteran",
+      "description": "Cover for Rayner & Gabriela",
+      "imageUrl": "https://picsum.photos/seed/101/1200/600",
+      "imageHint": "couple portrait"
+    },
+    {
+      "id": "gallery_raynerteran_01",
+      "description": "Gallery image for Rayner & Gabriela",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "wedding detail"
+    },
+    {
+      "id": "gift_lavavajillas",
+      "description": "Dishwasher gift",
+      "imageUrl": "https://picsum.photos/seed/103/400/300",
+      "imageHint": "kitchen appliance"
+    },
+    {
+      "id": "gift_ny_rooftop",
+      "description": "New York rooftop drinks",
+      "imageUrl": "https://picsum.photos/seed/104/400/300",
+      "imageHint": "travel experience"
+    },
+    {
+      "id": "cover_joseysofia",
+      "description": "Cover for José & Sofía",
+      "imageUrl": "https://picsum.photos/seed/201/1200/600",
+      "imageHint": "couple candid"
+    },
+    {
+      "id": "gift_sabanas",
+      "description": "Premium bed sheets",
+      "imageUrl": "https://picsum.photos/seed/202/400/300",
+      "imageHint": "home textiles"
+    },
+    {
+      "id": "gift_heladera",
+      "description": "Refrigerator",
+      "imageUrl": "https://picsum.photos/seed/203/400/300",
+      "imageHint": "kitchen appliance"
+    }
+  ]
 }
