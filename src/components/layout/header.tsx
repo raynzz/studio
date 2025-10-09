@@ -53,32 +53,28 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
-        <div className="mr-4 flex">
-          <Link href="/" className="flex items-center space-x-2">
-            <Logo className="h-6 w-auto text-primary" />
-          </Link>
-        </div>
-        <div className="flex flex-1 items-center justify-end space-x-2">
-          <nav className="flex items-center space-x-2">
-            {isLoggedIn ? (
-              <>
-                <Button variant="ghost" asChild>
-                  <Link href="/dashboard">Mi Panel</Link>
-                </Button>
-                <Button onClick={handleLogout}>Salir</Button>
-              </>
-            ) : (
-              <>
-                <Button variant="ghost" asChild>
-                  <Link href="/login">Ingresar</Link>
-                </Button>
-                <Button asChild>
-                  <Link href="/registro">Crear mi lista</Link>
-                </Button>
-              </>
-            )}
-          </nav>
-        </div>
+        <Link href="/" className="mr-auto flex items-center space-x-2">
+          <Logo className="h-6 w-auto text-primary" />
+        </Link>
+        <nav className="flex items-center space-x-2">
+          {isLoggedIn ? (
+            <>
+              <Button variant="ghost" asChild>
+                <Link href="/dashboard">Mi Panel</Link>
+              </Button>
+              <Button onClick={handleLogout}>Salir</Button>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" asChild>
+                <Link href="/login">Ingresar</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/registro">Crear mi lista</Link>
+              </Button>
+            </>
+          )}
+        </nav>
       </div>
     </header>
   );
