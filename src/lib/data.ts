@@ -205,7 +205,8 @@ export function createList(newListData: {
 
 
 export function getSettings() {
-  return initialData.settings;
+  const data = getStoredData();
+  return data.settings;
 }
 
 export function formatCurrency(amount: number, currencyCode: string = 'ARS') {
