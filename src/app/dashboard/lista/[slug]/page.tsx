@@ -1,11 +1,29 @@
 'use client';
 
 import { notFound } from 'next/navigation';
-import { getListBySlug } from '@/lib/data';
+import { getListBySlug, formatCurrency } from '@/lib/data';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Gift, CalendarDays, Images, Settings, Eye, PlusCircle, BarChartHorizontal } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Gift, PlusCircle, MoreHorizontal, Edit, Trash2 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
 
 type AdminListPageProps = {
   params: {
@@ -21,119 +39,126 @@ export default function AdminListPage({ params }: AdminListPageProps) {
     notFound();
   }
   
-  const totalGifts = Object.keys(list.gifts).length;
-  const completedGifts = Object.values(list.gifts).filter(g => g.status === 'completed').length;
-  const totalRaised = Object.values(list.gifts).reduce((sum, gift) => sum + gift.amountRaised, 0);
+  const gifts = Object.values(list.gifts);
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="flex justify-between items-start mb-10">
-        <div>
-          <h1 className="font-headline text-4xl md:text-5xl">Administrar Lista</h1>
-          <p className="text-xl text-muted-foreground mt-2">{list.title}</p>
+    <div>
+        <div className="flex items-center">
+            <h1 className="text-lg font-semibold md:text-2xl">Regalos</h1>
+            <div className="ml-auto flex items-center gap-2">
+                <Button size="sm" className="h-8 gap-1" asChild>
+                    <Link href={`/dashboard/lista/${slug}/agregar-regalo`}>
+                        <PlusCircle className="h-3.5 w-3.5" />
+                        <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                            Agregar Regalo
+                        </span>
+                    </Link>
+                </Button>
+            </div>
         </div>
-        <Button variant="outline" asChild>
-          <Link href={`/lista/${list.slug}`} target="_blank">
-            <Eye className="mr-2 h-5 w-5" />
-            Ver Página Pública
-          </Link>
-        </Button>
-      </div>
 
-       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
-         <Link href={`/dashboard/lista/${slug}/analiticas`} className="block hover:shadow-lg transition-shadow rounded-lg">
-            <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Total Recaudado</CardTitle>
-                    <span className="text-muted-foreground">$</span>
-                </CardHeader>
-                <CardContent>
-                    <div className="text-2xl font-bold">AR$ {totalRaised.toLocaleString('es-AR')}</div>
-                    <p className="text-xs text-muted-foreground">Ver detalle de analíticas</p>
-                </CardContent>
-            </Card>
-         </Link>
-        <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Regalos Recibidos</CardTitle>
-                <Gift className="text-muted-foreground h-4 w-4" />
+        <Card className="mt-4">
+            <CardHeader>
+                <CardTitle>Tus Regalos</CardTitle>
+                <CardDescription>
+                    Administrá los regalos de tu lista. Podés agregar nuevos, editarlos o eliminarlos.
+                </CardDescription>
             </CardHeader>
             <CardContent>
-                <div className="text-2xl font-bold">{completedGifts}/{totalGifts}</div>
-                <p className="text-xs text-muted-foreground">Completados del total</p>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead className="hidden w-[100px] sm:table-cell">
+                                <span className="sr-only">Imagen</span>
+                            </TableHead>
+                            <TableHead>Título</TableHead>
+                            <TableHead>Estado</TableHead>
+                            <TableHead className="hidden md:table-cell">
+                                Precio
+                            </TableHead>
+                            <TableHead className="hidden md:table-cell">
+                                Recaudado
+                            </TableHead>
+                            <TableHead>
+                                <span className="sr-only">Acciones</span>
+                            </TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {gifts.map(gift => {
+                            const giftImage = PlaceHolderImages.find(p => p.imageUrl === gift.imageUrl);
+                            return (
+                                <TableRow key={gift.id}>
+                                    <TableCell className="hidden sm:table-cell">
+                                        <Image
+                                        alt={gift.title}
+                                        className="aspect-square rounded-md object-cover"
+                                        height="64"
+                                        src={gift.imageUrl}
+                                        width="64"
+                                        data-ai-hint={giftImage?.imageHint}
+                                        />
+                                    </TableCell>
+                                    <TableCell className="font-medium">
+                                        {gift.title}
+                                    </TableCell>
+                                    <TableCell>
+                                        <Badge variant={gift.status === 'completed' ? 'default' : 'outline'}>{gift.status}</Badge>
+                                    </TableCell>
+                                    <TableCell className="hidden md:table-cell">
+                                        {formatCurrency(gift.targetAmount, 'ARS')}
+                                    </TableCell>
+                                    <TableCell className="hidden md:table-cell">
+                                        {formatCurrency(gift.amountRaised, 'ARS')}
+                                    </TableCell>
+                                    <TableCell>
+                                        <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button
+                                            aria-haspopup="true"
+                                            size="icon"
+                                            variant="ghost"
+                                            >
+                                            <MoreHorizontal className="h-4 w-4" />
+                                            <span className="sr-only">Toggle menu</span>
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end">
+                                            <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                                            <DropdownMenuItem>
+                                                <Edit className="mr-2 h-4 w-4" />
+                                                Editar
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem className="text-destructive">
+                                                <Trash2 className="mr-2 h-4 w-4" />
+                                                Eliminar
+                                            </DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </TableCell>
+                                </TableRow>
+                            )
+                        })}
+                    </TableBody>
+                </Table>
+                 {gifts.length === 0 && (
+                    <div className="text-center py-10">
+                        <p className="text-muted-foreground">Aún no has agregado ningún regalo.</p>
+                        <Button size="sm" className="mt-4" asChild>
+                            <Link href={`/dashboard/lista/${slug}/agregar-regalo`}>
+                                <PlusCircle className="mr-2 h-4 w-4" />
+                                Agregar tu primer regalo
+                            </Link>
+                        </Button>
+                    </div>
+                )}
             </CardContent>
-         </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Visitas a la lista</CardTitle>
-                <Eye className="text-muted-foreground h-4 w-4" />
-            </CardHeader>
-            <CardContent>
-                <div className="text-2xl font-bold">1,234</div>
-                <p className="text-xs text-muted-foreground">Últimos 30 días</p>
-            </CardContent>
-         </Card>
-       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader>
-            <CardTitle className="flex items-center"><Gift className="mr-3 h-6 w-6 text-primary"/> Administrar Regalos</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground mb-4">Editá, agregá o eliminá regalos de tu lista.</p>
-            <Button asChild>
-              <Link href={`/dashboard/lista/${slug}/agregar-regalo`}>
-                <PlusCircle className="mr-2"/>Agregar Regalo
-              </Link>
-            </Button>
-          </CardContent>
+            <CardFooter>
+                 <div className="text-xs text-muted-foreground">
+                    Mostrando <strong>1-{gifts.length}</strong> de <strong>{gifts.length}</strong> regalos
+                </div>
+            </CardFooter>
         </Card>
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader>
-            <CardTitle className="flex items-center"><CalendarDays className="mr-3 h-6 w-6 text-primary"/> Gestionar Eventos</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground mb-4">Informá a tus invitados sobre los eventos relacionados.</p>
-            <Button variant="secondary" asChild>
-                <Link href={`/dashboard/lista/${slug}/gestionar-eventos`}>Editar Eventos</Link>
-            </Button>
-          </CardContent>
-        </Card>
-         <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader>
-            <CardTitle className="flex items-center"><Images className="mr-3 h-6 w-6 text-primary"/> Galería de Fotos</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground mb-4">Compartí tus momentos favoritos con tus invitados.</p>
-            <Button variant="secondary" asChild>
-              <Link href={`/dashboard/lista/${slug}/galeria`}>Ir a Galería</Link>
-            </Button>
-          </CardContent>
-        </Card>
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader>
-            <CardTitle className="flex items-center"><Settings className="mr-3 h-6 w-6 text-primary"/> Ajustes de la Lista</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground mb-4">Personalizá la URL, tu nombre y más.</p>
-            <Button variant="secondary" asChild>
-                <Link href={`/dashboard/lista/${slug}/ajustes`}>Configurar</Link>
-            </Button>
-          </CardContent>
-        </Card>
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader>
-            <CardTitle className="flex items-center"><BarChartHorizontal className="mr-3 h-6 w-6 text-primary"/> Analíticas</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground mb-4">Revisá las métricas y el rendimiento de tu lista.</p>
-            <Button variant="secondary" asChild>
-                <Link href={`/dashboard/lista/${slug}/analiticas`}>Ver Analíticas</Link>
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
     </div>
   );
 }

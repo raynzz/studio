@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { PlusCircle, Gift, Settings } from 'lucide-react';
 import { getListsForUser } from '@/lib/data';
 import type { Wishlist } from '@/lib/types';
@@ -55,7 +55,7 @@ export default function DashboardPage() {
             const completedGifts = Object.values(list.gifts).filter(g => g.status === 'completed').length;
             
             return (
-              <Card key={list.id} className="overflow-hidden">
+              <Card key={list.id} className="overflow-hidden flex flex-col">
                  <CardHeader className="p-0 relative">
                   <div className="relative aspect-[16/9] w-full">
                      <Image
@@ -68,7 +68,7 @@ export default function DashboardPage() {
                     />
                   </div>
                 </CardHeader>
-                <CardContent className="p-6">
+                <CardContent className="p-6 flex-grow">
                     <CardTitle className="font-headline text-3xl text-primary">
                         {list.title}
                     </CardTitle>
@@ -78,19 +78,22 @@ export default function DashboardPage() {
                         </Link>
                     </CardDescription>
                     
-                    <div className="mt-6 grid grid-cols-2 gap-4 text-center">
-                        <div className="p-4 rounded-lg bg-accent/50">
+                    <div className="mt-6 flex items-center text-center">
+                        <div className="p-4 rounded-lg flex-1">
                             <Gift className="mx-auto h-8 w-8 text-primary mb-2" />
                             <p className="text-2xl font-bold">{completedGifts}/{totalGifts}</p>
                             <p className="text-sm text-muted-foreground">Regalos recibidos</p>
                         </div>
-                        <Link href={`/dashboard/lista/${list.slug}`} className="block p-4 rounded-lg bg-accent/50 hover:bg-accent transition-colors">
-                            <Settings className="mx-auto h-8 w-8 text-primary mb-2" />
-                             <p className="text-2xl font-bold">&nbsp;</p>
-                            <p className="text-sm text-muted-foreground">Administrar</p>
-                        </Link>
                     </div>
                 </CardContent>
+                 <CardFooter className="p-6 bg-slate-50">
+                    <Button asChild className="w-full">
+                        <Link href={`/dashboard/lista/${list.slug}`}>
+                            <Settings className="mr-2 h-4 w-4" />
+                            Administrar Lista
+                        </Link>
+                    </Button>
+                </CardFooter>
               </Card>
             );
           })}
