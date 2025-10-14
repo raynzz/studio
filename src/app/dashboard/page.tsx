@@ -21,7 +21,6 @@ export default function DashboardPage() {
     if (!userLoggedIn) {
       router.push('/login');
     } else {
-      // Simular la carga de las listas del usuario
       const allLists = getListsForUser();
       setUserLists(allLists); 
       setIsLoading(false);

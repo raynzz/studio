@@ -18,6 +18,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
+import { createList } from '@/lib/data';
 
 const formSchema = z.object({
   firstName: z.string().min(1, 'El nombre es requerido.'),
@@ -41,13 +42,20 @@ export default function CreateListPage() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    // Aquí iría la lógica para crear la lista
-    toast({
-      title: '¡Lista creada!',
-      description: 'Tu lista de deseos ha sido creada con éxito.',
-    });
-    router.push('/dashboard');
+    try {
+      createList(values);
+      toast({
+        title: '¡Lista creada!',
+        description: 'Tu lista de deseos ha sido creada con éxito.',
+      });
+      router.push('/dashboard');
+    } catch (error: any) {
+       toast({
+        variant: 'destructive',
+        title: 'Error al crear la lista',
+        description: error.message || 'Ya existe una lista con esa URL. Por favor, elegí otra.',
+      });
+    }
   }
 
   return (

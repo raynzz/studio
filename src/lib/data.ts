@@ -1,9 +1,10 @@
+
 import type { AppData, Wishlist } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const getImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://picsum.photos/seed/error/400/300';
 
-const data: AppData = {
+const initialData: AppData = {
   settings: {
     currency: "ARS",
     fees: {
@@ -136,23 +137,75 @@ const data: AppData = {
   }
 };
 
+function getStoredData(): AppData {
+    if (typeof window === 'undefined') {
+        return initialData;
+    }
+    const stored = localStorage.getItem('wishlist_app_data');
+    if (stored) {
+        return JSON.parse(stored);
+    }
+    localStorage.setItem('wishlist_app_data', JSON.stringify(initialData));
+    return initialData;
+}
+
+
 export function getLists(): Wishlist[] {
+  const data = getStoredData();
   return Object.values(data.lists).filter(
     (list) => list.public && list.activation.status === 'active'
   );
 }
 
-// Simulates fetching lists for a logged-in user
 export function getListsForUser(): Wishlist[] {
-    return Object.values(data.lists).slice(0, 1);
+    const data = getStoredData();
+    return Object.values(data.lists);
 }
 
 export function getListBySlug(slug: string): Wishlist | undefined {
+  const data = getStoredData();
   return Object.values(data.lists).find((list) => list.slug === slug);
 }
 
+export function createList(newListData: {
+    title: string;
+    firstName: string;
+    lastName: string;
+    slug: string;
+}) {
+    if (typeof window === 'undefined') return;
+
+    const data = getStoredData();
+    if (data.lists[newListData.slug]) {
+        throw new Error('List with this slug already exists.');
+    }
+
+    const newList: Wishlist = {
+        id: `lst_${newListData.slug}`,
+        slug: newListData.slug,
+        title: newListData.title,
+        public: true,
+        creator: { first: newListData.firstName, last: newListData.lastName },
+        activation: { status: 'active' },
+        tabs: { showGifts: true, showEvents: false, showGallery: false, showShare: true },
+        events: {},
+        gallery: { coverUrl: getImage('cover_joseysofia'), images: [], videos: [] },
+        gifts: {},
+        share: {
+            publicUrl: `https://alistate.net/lista/${newListData.slug}`,
+            links: {
+                whatsapp: `https://wa.me/?text=https%3A%2F%2Falistate.net%2Flista%2F${newListData.slug}`,
+            },
+        },
+    };
+
+    data.lists[newListData.slug] = newList;
+    localStorage.setItem('wishlist_app_data', JSON.stringify(data));
+}
+
+
 export function getSettings() {
-  return data.settings;
+  return initialData.settings;
 }
 
 export function formatCurrency(amount: number, currencyCode: string = 'ARS') {
